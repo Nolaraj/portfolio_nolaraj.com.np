@@ -1,568 +1,179 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
-<title>Nolaraj Poudel — Structural &amp; Earthquake Engineering Research</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Nolaraj Poudel — Structural Engineer and Earthquake Engineering Researcher working at the intersection of nonlinear soil–structure interaction, machine learning, and digital twins.">
+    <!-- Title -->
+    <title>Nolaraj Poudel - Portfolio</title>
+    <link rel="icon" type="image/png" href="img/myPhoto.png">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+    <!-- Metas -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- CSS Libraries -->
+    <link rel="stylesheet" href="library/bootstrap/bootstrap.css">
+    <link rel="stylesheet" href="library/font-awesome/css/all.css">
+    <link rel="stylesheet" href="css/normalize.css">
+    <link rel="stylesheet" href="css/animate.css">
+    <link rel="stylesheet" href="css/custom.css">
+
+    <!-- JavaScript Libraries -->
+    <script src="js/jquery-3.1.1.min.js"></script>
+    <script src="js/smooth-scroll.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/wow.js"></script>
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #ff7e5f, #feb47b);
+            font-family: Arial, sans-serif;
+            color: #333;
+        }
+
+        .colorful-text {
+            background: linear-gradient(90deg, #ff6f61, #ffeb3b, #4caf50, #2196f3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gallery img {
+            max-width: 100%;
+            border-radius: 10px;
+            transition: transform 0.3s;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.05);
+        }
+    </style>
 </head>
 <body>
-
-<!-- background grid + noise layers -->
-<div class="bg-grid" aria-hidden="true"></div>
-<div class="bg-vignette" aria-hidden="true"></div>
-
-<!-- ============ NAV ============ -->
-<nav class="nav" id="nav">
-  <a href="#top" class="nav__mark">N·P<span class="nav__mark-dot">.</span></a>
-  <button class="nav__toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
-    <span></span><span></span><span></span>
-  </button>
-  <div class="nav__links" id="navLinks">
-    <a href="#research">Research</a>
-    <a href="#projects">Projects</a>
-    <a href="#publications">Publications</a>
-    <a href="#expertise">Expertise</a>
-    <a href="#about">About</a>
-    <a href="#contact" class="nav__cta">Contact</a>
-  </div>
-</nav>
-
-<!-- ============ HERO ============ -->
-<header class="hero" id="top">
-  <div class="hero__inner">
-    <div class="hero__copy">
-      <p class="eyebrow"><span class="eyebrow__dash"></span>Structural Eng. — Earthquake Eng. — AI/ML</p>
-      <h1 class="hero__title">
-        <span class="reveal-line">NOLARAJ</span>
-        <span class="reveal-line hero__title--outline">POUDEL</span>
-      </h1>
-      <p class="hero__statement reveal-line">Engineering resilient structures through advanced simulation, artificial intelligence, and data‑driven research.</p>
-      <p class="hero__desc reveal-line">Working across structural engineering, earthquake engineering, nonlinear soil–structure interaction, machine learning, digital twins, and computational mechanics — connecting physics‑based models with data‑driven prediction.</p>
-      <div class="hero__actions reveal-line">
-        <a href="#research" class="btn btn--primary">Explore My Research</a>
-        <a href="#publications" class="btn btn--ghost">View Publications</a>
-      </div>
-      <a href="#" class="hero__cv">Download CV <span class="arrow">↓</span></a>
-    </div>
-
-    <div class="hero__visual" aria-hidden="true">
-      <div class="badge-float">
-        <span class="badge-float__label">Research Focus</span>
-        <span class="badge-float__value">AI × Structures × Earthquakes</span>
-      </div>
-      <svg class="transect" viewBox="0 0 560 620" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <!-- grid -->
-        <g class="transect__grid" stroke="currentColor" stroke-width="0.5">
-          <line x1="0" y1="120" x2="560" y2="120"/>
-          <line x1="0" y1="220" x2="560" y2="220"/>
-          <line x1="0" y1="320" x2="560" y2="320"/>
-          <line x1="0" y1="420" x2="560" y2="420"/>
-          <line x1="0" y1="520" x2="560" y2="520"/>
-        </g>
-
-        <!-- soil layers -->
-        <g class="transect__soil">
-          <rect x="40" y="420" width="480" height="40" fill="url(#soil1)"/>
-          <rect x="40" y="460" width="480" height="45" fill="url(#soil2)"/>
-          <rect x="40" y="505" width="480" height="45" fill="url(#soil3)"/>
-          <line x1="40" y1="420" x2="520" y2="420" stroke="#3b4a63" stroke-width="1"/>
-        </g>
-
-        <!-- foundation -->
-        <rect x="245" y="392" width="70" height="32" class="transect__foundation"/>
-
-        <!-- building frame: portal frame elevation, 6 stories -->
-        <g class="transect__frame" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
-          <line x1="260" y1="392" x2="260" y2="72"/>
-          <line x1="300" y1="392" x2="300" y2="72"/>
-          <line x1="260" y1="392" x2="260" y2="392"/>
-          <!-- floor slabs -->
-          <g class="transect__floors">
-            <line x1="252" y1="392" x2="308" y2="392"/>
-            <line x1="252" y1="338" x2="308" y2="338"/>
-            <line x1="252" y1="284" x2="308" y2="284"/>
-            <line x1="252" y1="230" x2="308" y2="230"/>
-            <line x1="252" y1="176" x2="308" y2="176"/>
-            <line x1="252" y1="122" x2="308" y2="122"/>
-            <line x1="248" y1="72" x2="312" y2="72"/>
-          </g>
-          <!-- bracing diagonals -->
-          <line x1="260" y1="338" x2="300" y2="392" class="transect__brace"/>
-          <line x1="260" y1="230" x2="300" y2="284" class="transect__brace"/>
-          <line x1="260" y1="122" x2="300" y2="176" class="transect__brace"/>
-        </g>
-
-        <!-- ground motion arrow + seismic wave -->
-        <g class="transect__wave">
-          <path d="M60 560 C 100 540, 120 580, 160 560 C 200 540, 220 580, 260 560 C 300 540, 320 580, 360 560 C 400 540, 420 580, 460 560" stroke="url(#waveGrad)" stroke-width="2" fill="none" class="wave-path"/>
-        </g>
-
-        <!-- FEM mesh node overlay on building -->
-        <g class="transect__mesh">
-          <circle cx="260" cy="72" r="3"/>
-          <circle cx="300" cy="72" r="3"/>
-          <circle cx="260" cy="176" r="3"/>
-          <circle cx="300" cy="176" r="3"/>
-          <circle cx="260" cy="284" r="3"/>
-          <circle cx="300" cy="284" r="3"/>
-          <circle cx="260" cy="392" r="3"/>
-          <circle cx="300" cy="392" r="3"/>
-        </g>
-
-        <!-- AI digital-twin network, offset ghost building -->
-        <g class="transect__ai">
-          <g class="ai-node" style="--d:0s"><circle cx="400" cy="150" r="4"/></g>
-          <g class="ai-node" style="--d:.3s"><circle cx="440" cy="100" r="3"/></g>
-          <g class="ai-node" style="--d:.6s"><circle cx="470" cy="180" r="3.5"/></g>
-          <g class="ai-node" style="--d:.9s"><circle cx="420" cy="230" r="3"/></g>
-          <g class="ai-node" style="--d:1.2s"><circle cx="490" cy="260" r="3"/></g>
-          <path class="ai-link" d="M400 150 L440 100 M400 150 L470 180 M400 150 L420 230 M470 180 L490 260 M420 230 L490 260 M300 122 L400 150"/>
-        </g>
-
-        <defs>
-          <linearGradient id="soil1" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#1a2438"/><stop offset="1" stop-color="#141d2e"/>
-          </linearGradient>
-          <linearGradient id="soil2" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#141d2e"/><stop offset="1" stop-color="#101827"/>
-          </linearGradient>
-          <linearGradient id="soil3" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#101827"/><stop offset="1" stop-color="#0b1220"/>
-          </linearGradient>
-          <linearGradient id="waveGrad" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stop-color="#22d3ee" stop-opacity="0"/>
-            <stop offset=".5" stop-color="#22d3ee"/>
-            <stop offset="1" stop-color="#3b82f6" stop-opacity="0"/>
-          </linearGradient>
-        </defs>
-      </svg>
-      <p class="transect__caption">Physical Structure → Numerical Model → AI Digital Twin</p>
-    </div>
-  </div>
-  <div class="hero__scroll" aria-hidden="true"><span></span></div>
-</header>
-
-<main>
-
-<!-- ============ ABOUT ============ -->
-<section id="about" class="section about">
-  <div class="section__head">
-    <p class="eyebrow"><span class="eyebrow__dash"></span>About</p>
-    <h2 class="section__title">Engineering the Future of Resilient Structures</h2>
-  </div>
-
-  <div class="about__grid">
-    <div class="about__portrait reveal">
-      <div class="portrait-frame">
-        <span class="portrait-frame__mono">NP</span>
-      </div>
-      <div class="portrait-frame__tag">Kathmandu, Nepal</div>
-    </div>
-
-    <div class="about__body reveal">
-      <p>I'm Nolaraj Poudel, a structural engineer and researcher working at the intersection of structural engineering, earthquake engineering, computational mechanics, artificial intelligence, and digital twins.</p>
-      <p>My work centers on the seismic behaviour of irregular reinforced‑concrete buildings under nonlinear soil–structure interaction — and on using machine learning to make that physics‑based understanding fast enough to act on. I care about building tools and models that are rigorous first, and useful second.</p>
-
-      <div class="stat-grid">
-        <div class="stat"><span class="stat__num" data-count="1" data-suffix="+">0</span><span class="stat__label">Published Research Areas</span></div>
-        <div class="stat"><span class="stat__num" data-count="35" data-suffix="+">0</span><span class="stat__label">Research Citations</span></div>
-        <div class="stat"><span class="stat__num" data-count="3600" data-suffix="+">0</span><span class="stat__label">High‑Fidelity FEM Simulations</span></div>
-        <div class="stat"><span class="stat__num" data-count="120" data-suffix="K+">0</span><span class="stat__label">Numerical / Randomized Simulations</span></div>
-        <div class="stat"><span class="stat__num" data-count="22" data-suffix="">0</span><span class="stat__label">Ground Motion Records</span></div>
-        <div class="stat"><span class="stat__num" data-count="6" data-suffix="">0</span><span class="stat__label">Building Configurations</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ RESEARCH ============ -->
-<section id="research" class="section research">
-  <div class="section__head">
-    <p class="eyebrow"><span class="eyebrow__dash"></span>Research</p>
-    <h2 class="section__title">Research That Bridges Physics &amp; Intelligence</h2>
-    <p class="section__lead">My primary research theme is <strong>nonlinear soil–structure interaction</strong>: how the seismic response of irregular reinforced‑concrete buildings changes once the soil beneath them is modelled as it truly behaves — nonlinearly — rather than as a rigid support.</p>
-  </div>
-
-  <div class="flow reveal" role="img" aria-label="Diagram: ground motion flows through soil, foundation, and the structural system, producing a nonlinear response that trains a machine learning model for rapid prediction.">
-    <div class="flow__step"><span class="flow__mono">01</span>Ground Motion</div>
-    <div class="flow__arrow"></div>
-    <div class="flow__step"><span class="flow__mono">02</span>Soil</div>
-    <div class="flow__arrow"></div>
-    <div class="flow__step"><span class="flow__mono">03</span>Foundation</div>
-    <div class="flow__arrow"></div>
-    <div class="flow__step"><span class="flow__mono">04</span>Structural System</div>
-    <div class="flow__arrow"></div>
-    <div class="flow__step"><span class="flow__mono">05</span>Nonlinear Response</div>
-    <div class="flow__arrow"></div>
-    <div class="flow__step"><span class="flow__mono">06</span>Machine Learning</div>
-    <div class="flow__arrow"></div>
-    <div class="flow__step flow__step--accent"><span class="flow__mono">07</span>Rapid Prediction</div>
-  </div>
-
-  <!-- Featured project -->
-  <article class="feature-card reveal">
-    <div class="feature-card__tags">
-      <span class="tag">Machine Learning</span>
-      <span class="tag">Earthquake Engineering</span>
-      <span class="tag">Nonlinear SSI</span>
-      <span class="tag">Surrogate Modeling</span>
-      <span class="tag">Structural Dynamics</span>
-    </div>
-    <h3 class="feature-card__title">Machine Learning‑Driven Surrogate Modeling for Rapid Seismic Response Prediction of Irregular Reinforced Concrete Buildings under Nonlinear Soil–Structure Interaction</h3>
-    <p class="feature-card__desc">A surrogate‑modeling pipeline that replaces expensive nonlinear time‑history analysis with a trained predictor — built from earthquake records, soil properties, and structural parameters, validated against full FEM simulation, and interrogated with explainable‑AI methods.</p>
-    <div class="feature-card__pipeline">
-      <span>Earthquake Records</span><span>Soil Properties</span><span>Structural Parameters</span><span>FEM Simulation</span><span>ML Model</span><span>SHAP Explainability</span><span>Rapid Prediction</span>
-    </div>
-    <div class="feature-card__actions">
-      <a href="#publications" class="btn btn--primary btn--sm">Read Research</a>
-      <a href="#workflow" class="btn btn--ghost btn--sm">View Methodology</a>
-    </div>
-  </article>
-
-  <!-- Workflow timeline -->
-  <div id="workflow" class="workflow reveal">
-    <h3 class="workflow__title">Research Workflow</h3>
-    <div class="workflow__rail" id="workflowRail">
-      <button class="workflow__step is-active" data-step="0"><span class="workflow__num">01</span>Structural Modeling</button>
-      <button class="workflow__step" data-step="1"><span class="workflow__num">02</span>Soil Modeling</button>
-      <button class="workflow__step" data-step="2"><span class="workflow__num">03</span>Ground Motion Selection</button>
-      <button class="workflow__step" data-step="3"><span class="workflow__num">04</span>Nonlinear Analysis</button>
-      <button class="workflow__step" data-step="4"><span class="workflow__num">05</span>IDA</button>
-      <button class="workflow__step" data-step="5"><span class="workflow__num">06</span>Dataset Generation</button>
-      <button class="workflow__step" data-step="6"><span class="workflow__num">07</span>Machine Learning</button>
-      <button class="workflow__step" data-step="7"><span class="workflow__num">08</span>Explainable AI</button>
-      <button class="workflow__step" data-step="8"><span class="workflow__num">09</span>Surrogate Modeling</button>
-      <button class="workflow__step" data-step="9"><span class="workflow__num">10</span>Digital Twin</button>
-    </div>
-    <div class="workflow__panel" id="workflowPanel">
-      <p id="workflowText">Defining the reinforced‑concrete building geometry, sections, and reinforcement in a nonlinear structural model — the physical basis every later stage builds on.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ============ PUBLICATIONS ============ -->
-<section id="publications" class="section publications">
-  <div class="section__head">
-    <p class="eyebrow"><span class="eyebrow__dash"></span>Publications</p>
-    <h2 class="section__title">Selected Publications</h2>
-  </div>
-
-  <div class="pub-filter reveal" id="pubFilter">
-    <button class="pub-filter__btn is-active" data-filter="all">All</button>
-    <button class="pub-filter__btn" data-filter="eq">Earthquake Engineering</button>
-    <button class="pub-filter__btn" data-filter="struct">Structural Engineering</button>
-    <button class="pub-filter__btn" data-filter="ai">AI / ML</button>
-    <button class="pub-filter__btn" data-filter="ssi">Soil–Structure Interaction</button>
-  </div>
-
-  <div class="pub-list reveal" id="pubList">
-
-    <article class="pub-card" data-cats="eq struct ssi">
-      <button class="pub-card__head">
-        <div>
-          <h3 class="pub-card__title">Numerical Investigation of Nonlinear Soil–Structure Interaction Effects on Response of Irregular RC Buildings</h3>
-          <div class="pub-card__meta">
-            <span class="tag tag--outline">Soil–Structure Interaction</span>
-            <span class="tag tag--outline">Earthquake Engineering</span>
-          </div>
+    <!-- Header Section -->
+    <header class="container-fluid p-5 text-center text-white" style="background: linear-gradient(135deg, #2193b0, #6dd5ed);">
+        <h1 class="animated wow fadeInDown">Nolaraj Poudel</h1>
+        <p class="animated wow fadeInUp">Structural Engineer | Programmer | Researcher</p>
+        <div class="animated wow fadeIn">
+            <img src="img/profile.png" alt="Nolaraj Poudel" class="rounded-circle" style="width: 150px; height: 150px;">
         </div>
-        <span class="pub-card__chevron">＋</span>
-      </button>
-      <div class="pub-card__body">
-        <dl class="pub-card__fields">
-          <div><dt>Journal</dt><dd>—</dd></div>
-          <div><dt>Year</dt><dd>—</dd></div>
-          <div><dt>Citations</dt><dd>—</dd></div>
-          <div><dt>DOI</dt><dd>—</dd></div>
-        </dl>
-        <p>Investigates how modelling the soil beneath a foundation as a nonlinear medium — rather than a fixed base — changes the predicted seismic response of irregular reinforced‑concrete buildings.</p>
-        <a href="#" class="pub-card__link">View Paper →</a>
-      </div>
-    </article>
+        <a href="#about" class="btn btn-light btn-lg mt-3 animated wow fadeIn">Learn More</a>
+    </header>
 
-    <article class="pub-card" data-cats="ai eq ssi struct">
-      <button class="pub-card__head">
-        <div>
-          <h3 class="pub-card__title">Machine Learning‑Driven Surrogate Modeling for Rapid Seismic Response Prediction of Irregular Reinforced Concrete Buildings under Nonlinear Soil–Structure Interaction</h3>
-          <div class="pub-card__meta">
-            <span class="tag tag--outline">AI / ML</span>
-            <span class="tag tag--outline">Surrogate Modeling</span>
-            <span class="tag tag--outline">Soil–Structure Interaction</span>
-          </div>
+    <!-- About Section -->
+    <section id="about" class="container py-5">
+        <h2 class="text-center mb-4 colorful-text animated wow fadeIn">About Me</h2>
+        <div class="row">
+            <div class="col-md-4 text-center animated wow fadeInLeft">
+                <img src="img/profile.png" alt="Nolaraj Poudel" class="img-fluid rounded-circle">
+            </div>
+            <div class="col-md-8 animated wow fadeInRight">
+                <p>
+                    Hello! I'm Nolaraj Poudel, a Structural Engineer, Programmer, and Researcher. I have a passion for 
+                    solving engineering challenges, creating innovative software solutions, and advancing research in civil engineering.
+                </p>
+                <p>
+                    I thrive on creativity, critical thinking, and collaboration. Let's connect and make great things happen!
+                </p>
+            </div>
         </div>
-        <span class="pub-card__chevron">＋</span>
-      </button>
-      <div class="pub-card__body">
-        <dl class="pub-card__fields">
-          <div><dt>Status</dt><dd>In preparation</dd></div>
-          <div><dt>Journal</dt><dd>—</dd></div>
-          <div><dt>DOI</dt><dd>—</dd></div>
-        </dl>
-        <p>Current manuscript. Trains a surrogate model on a large FEM‑generated dataset to predict nonlinear seismic response directly from earthquake, soil, and structural parameters — cutting analysis time from hours to milliseconds, with SHAP‑based explainability.</p>
-        <a href="#" class="pub-card__link">View Paper →</a>
-      </div>
-    </article>
+    </section>
 
-  </div>
-</section>
+    <!-- Skills Section -->
+    <section id="skills" class="bg-light py-5">
+        <div class="container">
+            <h2 class="text-center mb-4 colorful-text animated wow fadeIn">My Skills</h2>
+            <p class="text-center animated wow fadeInUp">Programming, Structural Analysis, Data Visualization, and more.</p>
+        </div>
+    </section>
 
-<!-- ============ AI / ML ============ -->
-<section id="ai" class="section ai-section">
-  <div class="section__head">
-    <p class="eyebrow"><span class="eyebrow__dash"></span>AI &amp; Machine Learning</p>
-    <h2 class="section__title">Where Structural Mechanics Meets AI</h2>
-    <p class="section__lead">Machine learning enters the pipeline once the physics‑based simulations exist — to build fast surrogate models, accelerate nonlinear analysis, explore uncertainty, and keep every prediction explainable.</p>
-  </div>
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-4 colorful-text animated wow fadeIn">Projects</h2>
+            <div class="row">
+                <div class="col-md-4 mb-4 animated wow fadeInUp">
+                    <div class="card">
+                        <img src="img/project_google_data.jpg" class="card-img-top" alt="Google Data Extraction">
+                        <div class="card-body">
+                            <h5 class="card-title">Google Data Extraction</h5>
+                            <p class="card-text">Efficiently extracting and analyzing data from Google APIs.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4 animated wow fadeInUp" data-wow-delay="0.2s">
+                    <div class="card">
+                        <img src="img/project_pmm.jpg" class="card-img-top" alt="PMM Curve Plots">
+                        <div class="card-body">
+                            <h5 class="card-title">PMM Curve Plots</h5>
+                            <p class="card-text">Creating PMM curves for hollow piers used in bridges.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4 animated wow fadeInUp" data-wow-delay="0.4s">
+                    <div class="card">
+                        <img src="img/project_other.jpg" class="card-img-top" alt="Other Project">
+                        <div class="card-body">
+                            <h5 class="card-title">Other Research Work</h5>
+                            <p class="card-text">Exploring innovative engineering solutions.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
-  <div class="ai-grid reveal">
-    <div class="ai-graphic" aria-hidden="true">
-      <svg viewBox="0 0 400 260" fill="none">
-        <g class="net-link" stroke="currentColor" stroke-width="1">
-          <line x1="40" y1="40" x2="200" y2="70"/><line x1="40" y1="130" x2="200" y2="70"/><line x1="40" y1="220" x2="200" y2="70"/>
-          <line x1="40" y1="40" x2="200" y2="150"/><line x1="40" y1="130" x2="200" y2="150"/><line x1="40" y1="220" x2="200" y2="150"/>
-          <line x1="200" y1="70" x2="340" y2="110"/><line x1="200" y1="150" x2="340" y2="110"/>
-          <line x1="200" y1="70" x2="340" y2="180"/><line x1="200" y1="150" x2="340" y2="180"/>
-        </g>
-        <g class="net-node" fill="currentColor">
-          <circle cx="40" cy="40" r="4"/><circle cx="40" cy="130" r="4"/><circle cx="40" cy="220" r="4"/>
-          <circle cx="200" cy="70" r="4"/><circle cx="200" cy="150" r="4"/>
-          <circle cx="340" cy="110" r="5"/><circle cx="340" cy="180" r="5"/>
-        </g>
-      </svg>
-    </div>
-    <div class="ai-copy">
-      <ul class="use-list">
-        <li>Surrogate modeling of nonlinear structural response</li>
-        <li>Rapid seismic response prediction</li>
-        <li>Acceleration of large‑scale nonlinear analysis</li>
-        <li>Uncertainty exploration across ground motions &amp; geometries</li>
-        <li>Explainable, engineer‑readable predictions</li>
-        <li>Handling of high‑dimensional simulation datasets</li>
-      </ul>
-      <div class="stack-grid">
-        <span>Python</span><span>Scikit‑learn</span><span>XGBoost</span><span>LightGBM</span><span>CatBoost</span><span>Optuna</span><span>SHAP</span><span>OpenSeesPy</span><span>ETABS</span><span>SAP2000</span><span>STKO</span>
-      </div>
-    </div>
-  </div>
-</section>
+    <!-- Gallery Section -->
+    <section id="gallery" class="bg-light py-5">
+        <div class="container">
+            <h2 class="text-center mb-4 colorful-text animated wow fadeIn">Gallery</h2>
+            <div class="row">
+                <div class="col-md-4 mb-4 animated wow fadeInUp">
+                    <img src="img/gallery1.jpg" alt="Gallery Image 1" class="img-fluid">
+                </div>
+                <div class="col-md-4 mb-4 animated wow fadeInUp" data-wow-delay="0.2s">
+                    <img src="img/gallery2.jpg" alt="Gallery Image 2" class="img-fluid">
+                </div>
+                <div class="col-md-4 mb-4 animated wow fadeInUp" data-wow-delay="0.4s">
+                    <img src="img/gallery3.jpg" alt="Gallery Image 3" class="img-fluid">
+                </div>
+            </div>
+        </div>
+    </section>
 
-<!-- ============ DIGITAL TWIN ============ -->
-<section id="digital-twin" class="section twin">
-  <div class="section__head">
-    <p class="eyebrow"><span class="eyebrow__dash"></span>Future Direction</p>
-    <h2 class="section__title">From Simulation to Digital Twin</h2>
-  </div>
+    <!-- Contact Section -->
+    <section id="contact" class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-4 colorful-text animated wow fadeIn">Contact Me</h2>
+            <form>
+                <div class="row">
+                    <div class="col-md-6 mb-3 animated wow fadeInLeft">
+                        <input type="text" class="form-control" placeholder="Your Name" required>
+                    </div>
+                    <div class="col-md-6 mb-3 animated wow fadeInRight">
+                        <input type="email" class="form-control" placeholder="Your Email" required>
+                    </div>
+                </div>
+                <div class="mb-3 animated wow fadeIn">
+                    <textarea class="form-control" rows="5" placeholder="Your Message" required></textarea>
+                </div>
+                <div class="text-center animated wow fadeInUp">
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                </div>
+            </form>
+        </div>
+    </section>
 
-  <div class="twin__grid reveal">
-    <div class="twin__chain">
-      <div class="chain__node">Real Structure</div>
-      <div class="chain__link"></div>
-      <div class="chain__node">Sensors / Monitoring</div>
-      <div class="chain__link"></div>
-      <div class="chain__node">IoT / Data Acquisition</div>
-      <div class="chain__link"></div>
-      <div class="chain__node">Physics‑Based Model</div>
-      <div class="chain__link"></div>
-      <div class="chain__node">AI / Machine Learning</div>
-      <div class="chain__link"></div>
-      <div class="chain__node chain__node--accent">Digital Twin</div>
-      <div class="chain__link"></div>
-      <div class="chain__node">Real‑Time Structural Assessment</div>
-    </div>
-    <div class="twin__statement">
-      <p>&ldquo;Building intelligent digital representations of structures that can learn, predict, and support resilient infrastructure decisions.&rdquo;</p>
-      <a href="#contact" class="btn btn--primary">Explore Digital Twin Research</a>
-    </div>
-  </div>
-</section>
+    <!-- Footer -->
+    <footer class="bg-dark text-white text-center py-3">
+        <p>&copy; 2025 Nolaraj Poudel. All rights reserved.</p>
+        <p>Follow me: 
+            <a href="#" class="text-white mx-2"><i class="fab fa-facebook"></i></a>
+            <a href="#" class="text-white mx-2"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="text-white mx-2"><i class="fab fa-instagram"></i></a>
+        </p>
+    </footer>
 
-<!-- ============ EXPERTISE ============ -->
-<section id="expertise" class="section expertise">
-  <div class="section__head">
-    <p class="eyebrow"><span class="eyebrow__dash"></span>Expertise</p>
-    <h2 class="section__title">Engineering &amp; Technical Expertise</h2>
-  </div>
-
-  <div class="skill-cols reveal">
-    <div class="skill-col">
-      <h3 class="skill-col__title">Structural Engineering</h3>
-      <ul class="skill-list">
-        <li>Reinforced Concrete Structures</li><li>Structural Dynamics</li><li>Seismic Analysis</li><li>Nonlinear Analysis</li><li>Soil–Structure Interaction</li><li>Performance‑Based Engineering</li>
-      </ul>
-    </div>
-    <div class="skill-col">
-      <h3 class="skill-col__title">Computational Engineering</h3>
-      <ul class="skill-list">
-        <li>Finite Element Analysis</li><li>Nonlinear Time‑History Analysis</li><li>Incremental Dynamic Analysis</li><li>Parametric Simulation</li><li>Numerical Modeling</li>
-      </ul>
-    </div>
-    <div class="skill-col">
-      <h3 class="skill-col__title">Artificial Intelligence</h3>
-      <ul class="skill-list">
-        <li>Machine Learning</li><li>Ensemble Learning</li><li>Surrogate Modeling</li><li>Explainable AI</li><li>Feature Engineering</li><li>Model Optimization</li>
-      </ul>
-    </div>
-    <div class="skill-col">
-      <h3 class="skill-col__title">Software &amp; Programming</h3>
-      <ul class="skill-list">
-        <li>Python</li><li>OpenSeesPy</li><li>ETABS</li><li>SAP2000</li><li>STKO</li><li>MATLAB</li><li>Excel Automation</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- ============ PROJECTS ============ -->
-<section id="projects" class="section projects">
-  <div class="section__head">
-    <p class="eyebrow"><span class="eyebrow__dash"></span>Projects</p>
-    <h2 class="section__title">Selected Work</h2>
-  </div>
-
-  <div class="project-grid reveal">
-    <article class="project-card">
-      <span class="project-card__num">01</span>
-      <h3>Nonlinear Soil–Structure Interaction</h3>
-      <p>Seismic response of irregular RC buildings modelled with nonlinear soil–foundation‑structure interaction.</p>
-      <div class="project-card__tech"><span>OpenSeesPy</span><span>STKO</span></div>
-    </article>
-    <article class="project-card">
-      <span class="project-card__num">02</span>
-      <h3>AI‑Based Seismic Surrogate Modeling</h3>
-      <p>Surrogate models trained on FEM‑generated datasets for rapid, explainable seismic response prediction.</p>
-      <div class="project-card__tech"><span>Python</span><span>SHAP</span><span>Optuna</span></div>
-    </article>
-    <article class="project-card">
-      <span class="project-card__num">03</span>
-      <h3>Digital Twin for Structural Resilience</h3>
-      <p>Conceptual architecture linking monitoring data to a physics‑and‑ML model for real‑time assessment.</p>
-      <div class="project-card__tech"><span>IoT</span><span>ML</span></div>
-    </article>
-    <article class="project-card">
-      <span class="project-card__num">04</span>
-      <h3>Structural Engineering Automation</h3>
-      <p>Scripted workflows for repetitive structural design and analysis tasks across ETABS and SAP2000.</p>
-      <div class="project-card__tech"><span>Python</span><span>Excel</span></div>
-    </article>
-    <article class="project-card">
-      <span class="project-card__num">05</span>
-      <h3>Civil Engineering Estimation Software</h3>
-      <p>Tooling to speed up quantity take‑off and cost estimation for civil engineering projects.</p>
-      <div class="project-card__tech"><span>Python</span><span>Excel Automation</span></div>
-    </article>
-    <article class="project-card">
-      <span class="project-card__num">06</span>
-      <h3>Computer Vision &amp; Infrastructure Monitoring</h3>
-      <p>Exploratory work applying computer vision to infrastructure condition monitoring.</p>
-      <div class="project-card__tech"><span>Python</span><span>ML</span></div>
-    </article>
-  </div>
-</section>
-
-<!-- ============ JOURNEY ============ -->
-<section class="section journey">
-  <div class="section__head">
-    <p class="eyebrow"><span class="eyebrow__dash"></span>Journey</p>
-    <h2 class="section__title">Professional Journey</h2>
-  </div>
-  <div class="journey__rail reveal">
-    <div class="journey__stop"><span class="journey__dot"></span>Education</div>
-    <div class="journey__stop"><span class="journey__dot"></span>Structural Engineering</div>
-    <div class="journey__stop"><span class="journey__dot"></span>Government Engineering</div>
-    <div class="journey__stop"><span class="journey__dot"></span>Research</div>
-    <div class="journey__stop"><span class="journey__dot"></span>AI / ML</div>
-    <div class="journey__stop"><span class="journey__dot"></span>Digital Twins</div>
-    <div class="journey__stop journey__stop--accent"><span class="journey__dot"></span>Future Research</div>
-  </div>
-</section>
-
-<!-- ============ LAB DASHBOARD ============ -->
-<section class="section lab">
-  <div class="section__head">
-    <p class="eyebrow"><span class="eyebrow__dash"></span>Visual Research Lab</p>
-    <h2 class="section__title">Illustrative Research Dashboard</h2>
-    <p class="section__lead">Interface studies — illustrative visualizations of the kinds of signals this research works with, not live scientific results.</p>
-  </div>
-
-  <div class="lab-grid reveal">
-    <div class="lab-card">
-      <h4>Structural Response</h4>
-      <svg viewBox="0 0 200 60" class="lab-spark"><path d="M0 40 Q20 10 40 35 T80 30 T120 45 T160 15 T200 38" /></svg>
-    </div>
-    <div class="lab-card">
-      <h4>Ground Motion</h4>
-      <svg viewBox="0 0 200 60" class="lab-spark"><path d="M0 30 Q10 5 20 30 T40 30 T60 55 T80 5 T100 30 T120 30 T140 45 T160 15 T180 30 T200 30" /></svg>
-    </div>
-    <div class="lab-card">
-      <h4>Soil Profile</h4>
-      <div class="lab-soil"><span></span><span></span><span></span><span></span></div>
-    </div>
-    <div class="lab-card">
-      <h4>AI Prediction</h4>
-      <svg viewBox="0 0 200 60" class="lab-spark lab-spark--accent"><path d="M0 45 Q30 40 50 32 T90 20 T130 18 T170 10 T200 8" /></svg>
-    </div>
-    <div class="lab-card">
-      <h4>Model Accuracy</h4>
-      <div class="lab-ring"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" class="lab-ring__bg"/><circle cx="40" cy="40" r="34" class="lab-ring__fg"/></svg></div>
-    </div>
-    <div class="lab-card">
-      <h4>Digital Twin</h4>
-      <div class="lab-mesh">
-        <svg viewBox="0 0 200 60"><g stroke="currentColor" stroke-width="0.7" opacity="0.6">
-          <line x1="20" y1="10" x2="180" y2="10"/><line x1="20" y1="30" x2="180" y2="30"/><line x1="20" y1="50" x2="180" y2="50"/>
-          <line x1="20" y1="10" x2="20" y2="50"/><line x1="60" y1="10" x2="60" y2="50"/><line x1="100" y1="10" x2="100" y2="50"/><line x1="140" y1="10" x2="140" y2="50"/><line x1="180" y1="10" x2="180" y2="50"/>
-        </g></svg>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ CONTACT ============ -->
-<section id="contact" class="section contact">
-  <div class="section__head">
-    <p class="eyebrow"><span class="eyebrow__dash"></span>Contact</p>
-    <h2 class="section__title">Let's Build the Future of Resilient Infrastructure</h2>
-    <p class="section__lead">Interested in research collaboration, academic projects, structural engineering, AI/ML applications, or digital‑twin research?</p>
-  </div>
-
-  <div class="contact__grid reveal">
-    <div class="contact__links">
-      <a href="mailto:hello@nolaraj.com.np" class="contact__link"><span>Email</span>hello@nolaraj.com.np</a>
-      <a href="#" class="contact__link"><span>LinkedIn</span>linkedin.com/in/nolarajpoudel</a>
-      <a href="#" class="contact__link"><span>Google Scholar</span>scholar.google.com</a>
-      <a href="#" class="contact__link"><span>ORCID</span>orcid.org</a>
-      <a href="#" class="contact__link"><span>GitHub</span>github.com/nolaraj</a>
-    </div>
-
-    <form class="contact__form" id="contactForm">
-      <div class="field"><input type="text" id="cName" placeholder=" " required><label for="cName">Name</label></div>
-      <div class="field"><input type="email" id="cEmail" placeholder=" " required><label for="cEmail">Email</label></div>
-      <div class="field"><input type="text" id="cSubject" placeholder=" "><label for="cSubject">Subject</label></div>
-      <div class="field"><textarea id="cMessage" rows="4" placeholder=" " required></textarea><label for="cMessage">Message</label></div>
-      <button type="submit" class="btn btn--primary">Start a Conversation</button>
-      <p class="contact__note" id="contactNote" role="status" aria-live="polite"></p>
-    </form>
-  </div>
-</section>
-
-</main>
-
-<footer class="footer">
-  <div class="footer__top">
-    <span class="footer__name">Nolaraj Poudel</span>
-    <span class="footer__tag">Structural Engineering × Earthquake Engineering × AI</span>
-  </div>
-  <nav class="footer__links">
-    <a href="#research">Research</a><a href="#projects">Projects</a><a href="#publications">Publications</a><a href="#expertise">Expertise</a><a href="#about">About</a><a href="#contact">Contact</a>
-  </nav>
-  <p class="footer__copy">© 2026 Nolaraj Poudel. All rights reserved.</p>
-</footer>
-
-<script src="js/main.js"></script>
+    <!-- Initialize WOW.js -->
+    <script>
+        new WOW().init();
+    </script>
 </body>
 </html>
