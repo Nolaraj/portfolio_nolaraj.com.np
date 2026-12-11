@@ -1,179 +1,302 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <!-- Title -->
-    <title>Nolaraj Poudel - Portfolio</title>
-    <link rel="icon" type="image/png" href="img/myPhoto.png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nolaraj Poudel | Structural Engineer, Programmer, Researcher</title>
+<meta name="description" content="Portfolio of Nolaraj Poudel: structural engineering, bridge pier design, PMM interaction curves, programming and research.">
+<link rel="icon" type="image/png" href="img/myPhoto.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="library/font-awesome/css/all.css">
+<style>
+:root{
+  --ink:#0b1030; --cobalt:#2a3fff; --orange:#ff6b2c; --mint:#35e0b0; --paper:#f2f4ff;
+  --d:"Bricolage Grotesque",system-ui,sans-serif; --b:"DM Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{font-family:var(--b);font-size:1rem;line-height:1.6;color:var(--ink);background:var(--paper)}
+a{color:inherit}
+img{max-width:100%;display:block}
+:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+.wrap{width:min(1180px,100% - 2rem);margin-inline:auto}
+h1,h2,h3{font-family:var(--d);line-height:1;letter-spacing:-.03em}
+h2{font-size:clamp(1.9rem,4vw,2.8rem);font-weight:800;margin-bottom:1.1rem}
+section{padding:2.8rem 0}
 
-    <!-- Metas -->
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+/* nav */
+nav{position:sticky;top:0;z-index:30;background:var(--ink);color:#fff}
+nav .wrap{display:flex;align-items:center;gap:1.2rem;height:56px}
+.logo{font-family:var(--d);font-weight:800;font-size:1.15rem;text-decoration:none;margin-right:auto}
+.logo b{color:var(--orange)}
+nav a.l{font-size:.92rem;text-decoration:none;opacity:.8}
+nav a.l:hover{opacity:1;color:var(--mint)}
+.pill{background:var(--orange);color:var(--ink);font-weight:700;font-size:.9rem;padding:.4rem 1rem;border-radius:99px;text-decoration:none}
+.pill:hover{background:var(--mint)}
+@media(max-width:640px){nav a.l{display:none}}
 
-    <!-- CSS Libraries -->
-    <link rel="stylesheet" href="library/bootstrap/bootstrap.css">
-    <link rel="stylesheet" href="library/font-awesome/css/all.css">
-    <link rel="stylesheet" href="css/normalize.css">
-    <link rel="stylesheet" href="css/animate.css">
-    <link rel="stylesheet" href="css/custom.css">
+/* hero */
+.hero{background:var(--cobalt);color:#fff;padding:2.4rem 0 2.8rem;position:relative;overflow:hidden;
+  background-image:radial-gradient(rgba(255,255,255,.22) 1.2px,transparent 1.2px);background-size:22px 22px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:2rem;align-items:center}
+.me{display:flex;align-items:center;gap:.9rem;margin-bottom:1rem}
+.me img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid var(--orange);background:#fff}
+.me span{font-weight:500;opacity:.9}
+.hero h1{font-size:clamp(3.2rem,9vw,6.6rem);font-weight:800;margin-bottom:1rem}
+.hero h1 i{font-style:normal;color:var(--mint)}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.2rem}
+.chips span{background:#fff;color:var(--cobalt);font-weight:700;font-size:.88rem;padding:.3rem .8rem;border-radius:99px}
+.chips span:nth-child(2){background:var(--orange);color:var(--ink)}
+.chips span:nth-child(3){background:var(--mint);color:var(--ink)}
+.hero p.lead{font-size:1.2rem;max-width:30ch;margin-bottom:1.3rem}
+.btn{display:inline-block;font-family:var(--d);font-weight:700;font-size:1rem;text-decoration:none;padding:.75rem 1.4rem;border-radius:10px;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);transition:transform .15s,box-shadow .15s;cursor:pointer}
+.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.btn.o{background:var(--orange);color:var(--ink)}
+.btn.w{background:#fff;color:var(--ink);margin-left:.5rem}
 
-    <!-- JavaScript Libraries -->
-    <script src="js/jquery-3.1.1.min.js"></script>
-    <script src="js/smooth-scroll.js"></script>
-    <script src="js/bootstrap.min.js"></script>
-    <script src="js/wow.js"></script>
+/* interactive plot */
+.plot{background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:16px;box-shadow:8px 8px 0 var(--orange);padding:.8rem}
+.plot svg{width:100%;height:auto;display:block}
+.ctl{display:flex;align-items:center;gap:.8rem;padding:.3rem .2rem 0;font-weight:700;font-size:.9rem}
+.ctl input{flex:1;accent-color:var(--cobalt)}
+#st{border-radius:99px;padding:.15rem .7rem;font-family:var(--d);min-width:7.5rem;text-align:center;color:var(--ink);background:var(--mint)}
+#st.bad{background:var(--orange)}
+.plot small{display:block;padding:.2rem .2rem 0;color:#4b5280;font-size:.78rem}
+.curve{stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 2.2s .2s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}}
 
-    <style>
-        body {
-            background: linear-gradient(135deg, #ff7e5f, #feb47b);
-            font-family: Arial, sans-serif;
-            color: #333;
-        }
+/* ticker */
+.tick{background:var(--orange);color:var(--ink);overflow:hidden;white-space:nowrap;border-block:3px solid var(--ink);font-family:var(--d);font-weight:800;font-size:1.25rem}
+.tick div{display:inline-block;padding:.45rem 0;animation:run 28s linear infinite}
+.tick span{margin:0 1.1rem}
+.tick i{font-size:.9rem}
+@keyframes run{to{transform:translateX(-50%)}}
 
-        .colorful-text {
-            background: linear-gradient(90deg, #ff6f61, #ffeb3b, #4caf50, #2196f3);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
+/* bento about/skills */
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:1rem}
+.card{border:3px solid var(--ink);border-radius:16px;padding:1.2rem;background:#fff}
+.c-photo{grid-column:span 3;padding:0;overflow:hidden;background:var(--mint)}
+.c-photo img{width:100%;height:100%;min-height:220px;object-fit:cover}
+.c-about{grid-column:span 5}
+.c-about p{margin-bottom:.7rem}
+.c-skill{grid-column:span 4;background:var(--ink);color:#fff}
+.c-skill h3{font-size:1.4rem;margin-bottom:.8rem;color:var(--mint)}
+.c-skill ul{list-style:none;display:grid;gap:.6rem}
+.c-skill li{display:flex;gap:.7rem;align-items:flex-start;font-size:.95rem}
+.c-skill li i{color:var(--orange);margin-top:.3rem;width:1.1rem}
+.c-skill li b{display:block;font-family:var(--d);font-size:1.05rem}
+@media(max-width:900px){.c-photo{grid-column:span 4}.c-about{grid-column:span 8}.c-skill{grid-column:span 12}}
+@media(max-width:560px){.c-photo,.c-about{grid-column:span 12}.c-photo img{min-height:0;aspect-ratio:1}}
 
-        .gallery img {
-            max-width: 100%;
-            border-radius: 10px;
-            transition: transform 0.3s;
-        }
+/* projects */
+.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.proj{border:3px solid var(--ink);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:6px 6px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.proj:hover{transform:translate(3px,3px);box-shadow:3px 3px 0 var(--ink)}
+.shot{height:150px;display:grid;place-items:center;font-size:2.8rem;color:var(--ink);position:relative;border-bottom:3px solid var(--ink)}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.proj:nth-child(1) .shot{background:var(--orange)}
+.proj:nth-child(2) .shot{background:var(--mint)}
+.proj:nth-child(3) .shot{background:#9fb0ff}
+.proj .body{padding:1rem 1.1rem 1.2rem;background:#fff;flex:1}
+.proj h3{font-size:1.4rem;font-weight:800;margin-bottom:.4rem}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.7rem}
+.tags span{font-size:.78rem;font-weight:700;background:var(--paper);border:2px solid var(--ink);border-radius:99px;padding:.05rem .6rem}
+@media(max-width:860px){.projects{grid-template-columns:1fr}.shot{height:130px}}
 
-        .gallery img:hover {
-            transform: scale(1.05);
-        }
-    </style>
+/* gallery */
+.gal{background:var(--mint);border-block:3px solid var(--ink)}
+.grid{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:170px 170px;gap:.8rem}
+.grid figure{border:3px solid var(--ink);border-radius:14px;overflow:hidden;background:var(--cobalt)}
+.grid figure:first-child{grid-row:span 2}
+.grid img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.grid figure:hover img{transform:scale(1.06)}
+@media(max-width:640px){.grid{grid-template-columns:1fr;grid-template-rows:none}.grid figure{height:190px}.grid figure:first-child{grid-row:auto}}
+
+/* contact */
+.contact{background:var(--ink);color:#fff}
+.contact .wrap{display:grid;grid-template-columns:1fr 1.3fr;gap:2rem;align-items:start}
+.contact h2{color:var(--orange)}
+.contact ul{list-style:none;margin-top:.8rem}
+.contact li{margin-bottom:.4rem}
+.contact li i{color:var(--mint);width:1.8rem}
+form{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+form .full{grid-column:1/-1}
+input,textarea{width:100%;font:inherit;padding:.7rem .9rem;border:3px solid var(--ink);border-radius:10px;background:#fff;color:var(--ink)}
+input:focus,textarea:focus{outline:3px solid var(--mint);outline-offset:0}
+form .btn{justify-self:start;box-shadow:4px 4px 0 var(--mint);border-color:var(--mint)}
+@media(max-width:760px){.contact .wrap{grid-template-columns:1fr}form{grid-template-columns:1fr}}
+
+/* footer */
+footer{background:var(--cobalt);color:#fff;padding:.9rem 0;font-weight:500;font-size:.92rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;justify-content:space-between;align-items:center}
+footer a{font-size:1.25rem;margin-left:.8rem}
+footer a:hover{color:var(--mint)}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .curve{animation:none;stroke-dashoffset:0}
+  .tick div{animation:none}
+  *{transition:none!important}
+}
+</style>
 </head>
 <body>
-    <!-- Header Section -->
-    <header class="container-fluid p-5 text-center text-white" style="background: linear-gradient(135deg, #2193b0, #6dd5ed);">
-        <h1 class="animated wow fadeInDown">Nolaraj Poudel</h1>
-        <p class="animated wow fadeInUp">Structural Engineer | Programmer | Researcher</p>
-        <div class="animated wow fadeIn">
-            <img src="img/profile.png" alt="Nolaraj Poudel" class="rounded-circle" style="width: 150px; height: 150px;">
-        </div>
-        <a href="#about" class="btn btn-light btn-lg mt-3 animated wow fadeIn">Learn More</a>
-    </header>
 
-    <!-- About Section -->
-    <section id="about" class="container py-5">
-        <h2 class="text-center mb-4 colorful-text animated wow fadeIn">About Me</h2>
-        <div class="row">
-            <div class="col-md-4 text-center animated wow fadeInLeft">
-                <img src="img/profile.png" alt="Nolaraj Poudel" class="img-fluid rounded-circle">
-            </div>
-            <div class="col-md-8 animated wow fadeInRight">
-                <p>
-                    Hello! I'm Nolaraj Poudel, a Structural Engineer, Programmer, and Researcher. I have a passion for 
-                    solving engineering challenges, creating innovative software solutions, and advancing research in civil engineering.
-                </p>
-                <p>
-                    I thrive on creativity, critical thinking, and collaboration. Let's connect and make great things happen!
-                </p>
-            </div>
-        </div>
-    </section>
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top">Nolaraj<b>.</b>Poudel</a>
+    <a class="l" href="#about">About</a>
+    <a class="l" href="#projects">Projects</a>
+    <a class="l" href="#gallery">Gallery</a>
+    <a class="pill" href="#contact">Hire me</a>
+  </div>
+</nav>
 
-    <!-- Skills Section -->
-    <section id="skills" class="bg-light py-5">
-        <div class="container">
-            <h2 class="text-center mb-4 colorful-text animated wow fadeIn">My Skills</h2>
-            <p class="text-center animated wow fadeInUp">Programming, Structural Analysis, Data Visualization, and more.</p>
-        </div>
-    </section>
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="me"><img src="img/profile.png" alt="Nolaraj Poudel"><span>Hi, I'm</span></div>
+      <h1>Nolaraj <i>Poudel</i></h1>
+      <div class="chips"><span>Structural Engineer</span><span>Programmer</span><span>Researcher</span></div>
+      <p class="lead">I design bridge structures and write the code that checks them.</p>
+      <a class="btn o" href="#projects">See my work</a><a class="btn w" href="#contact">Say hello</a>
+    </div>
 
-    <!-- Portfolio Section -->
-    <section id="portfolio" class="py-5">
-        <div class="container">
-            <h2 class="text-center mb-4 colorful-text animated wow fadeIn">Projects</h2>
-            <div class="row">
-                <div class="col-md-4 mb-4 animated wow fadeInUp">
-                    <div class="card">
-                        <img src="img/project_google_data.jpg" class="card-img-top" alt="Google Data Extraction">
-                        <div class="card-body">
-                            <h5 class="card-title">Google Data Extraction</h5>
-                            <p class="card-text">Efficiently extracting and analyzing data from Google APIs.</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-4 mb-4 animated wow fadeInUp" data-wow-delay="0.2s">
-                    <div class="card">
-                        <img src="img/project_pmm.jpg" class="card-img-top" alt="PMM Curve Plots">
-                        <div class="card-body">
-                            <h5 class="card-title">PMM Curve Plots</h5>
-                            <p class="card-text">Creating PMM curves for hollow piers used in bridges.</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-4 mb-4 animated wow fadeInUp" data-wow-delay="0.4s">
-                    <div class="card">
-                        <img src="img/project_other.jpg" class="card-img-top" alt="Other Project">
-                        <div class="card-body">
-                            <h5 class="card-title">Other Research Work</h5>
-                            <p class="card-text">Exploring innovative engineering solutions.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+    <figure class="plot">
+      <svg viewBox="0 0 520 430" role="img" aria-label="PMM interaction diagram with a movable load point">
+        <rect width="520" height="430" fill="#fff"/>
+        <g stroke="#d5dbff" stroke-width="1"><path d="M140 20V410M220 20V410M300 20V410M380 20V410M460 20V410M60 90H490M60 150H490M60 210H490M60 310H490M60 370H490"/></g>
+        <path d="M60 20V410M60 250H490" stroke="#0b1030" stroke-width="2"/>
+        <path id="fp" d="M60 50H150C270 56 370 110 400 170C415 200 380 235 320 250C240 285 140 360 60 400V250Z" fill="#2a3fff" fill-opacity=".14"/>
+        <path class="curve" d="M60 50H150C270 56 370 110 400 170C415 200 380 235 320 250C240 285 140 360 60 400" fill="none" stroke="#2a3fff" stroke-width="5" stroke-linejoin="round"/>
+        <line id="dl" x1="60" y1="250" x2="215" y2="145" stroke="#ff6b2c" stroke-width="3" stroke-dasharray="6 5"/>
+        <circle id="dp" cx="215" cy="145" r="10" fill="#ff6b2c" stroke="#0b1030" stroke-width="3"/>
+        <text x="70" y="42" font-family="Bricolage Grotesque" font-size="15" font-weight="700" fill="#0b1030">Pure compression</text>
+        <text x="70" y="424" font-family="Bricolage Grotesque" font-size="15" font-weight="700" fill="#0b1030">Pure tension</text>
+        <text x="484" y="238" font-family="Bricolage Grotesque" font-size="18" font-weight="800" text-anchor="end" fill="#0b1030">M</text>
+        <text x="48" y="34" font-family="Bricolage Grotesque" font-size="18" font-weight="800" text-anchor="end" fill="#0b1030">P</text>
+      </svg>
+      <div class="ctl"><label for="ld">Load</label><input id="ld" type="range" min="20" max="220" value="100"><span id="st">Within capacity</span></div>
+      <small>PMM interaction curve of a hollow bridge pier. Drag the load. Illustrative only.</small>
+    </figure>
+  </div>
+</header>
 
-    <!-- Gallery Section -->
-    <section id="gallery" class="bg-light py-5">
-        <div class="container">
-            <h2 class="text-center mb-4 colorful-text animated wow fadeIn">Gallery</h2>
-            <div class="row">
-                <div class="col-md-4 mb-4 animated wow fadeInUp">
-                    <img src="img/gallery1.jpg" alt="Gallery Image 1" class="img-fluid">
-                </div>
-                <div class="col-md-4 mb-4 animated wow fadeInUp" data-wow-delay="0.2s">
-                    <img src="img/gallery2.jpg" alt="Gallery Image 2" class="img-fluid">
-                </div>
-                <div class="col-md-4 mb-4 animated wow fadeInUp" data-wow-delay="0.4s">
-                    <img src="img/gallery3.jpg" alt="Gallery Image 3" class="img-fluid">
-                </div>
-            </div>
-        </div>
-    </section>
+<div class="tick" aria-hidden="true"><div>
+  <span>Bridge piers</span><i class="fas fa-bolt"></i><span>PMM curves</span><i class="fas fa-bolt"></i><span>Excel + VBA</span><i class="fas fa-bolt"></i><span>Data extraction</span><i class="fas fa-bolt"></i><span>Research</span><i class="fas fa-bolt"></i>
+  <span>Bridge piers</span><i class="fas fa-bolt"></i><span>PMM curves</span><i class="fas fa-bolt"></i><span>Excel + VBA</span><i class="fas fa-bolt"></i><span>Data extraction</span><i class="fas fa-bolt"></i><span>Research</span><i class="fas fa-bolt"></i>
+</div></div>
 
-    <!-- Contact Section -->
-    <section id="contact" class="py-5">
-        <div class="container">
-            <h2 class="text-center mb-4 colorful-text animated wow fadeIn">Contact Me</h2>
-            <form>
-                <div class="row">
-                    <div class="col-md-6 mb-3 animated wow fadeInLeft">
-                        <input type="text" class="form-control" placeholder="Your Name" required>
-                    </div>
-                    <div class="col-md-6 mb-3 animated wow fadeInRight">
-                        <input type="email" class="form-control" placeholder="Your Email" required>
-                    </div>
-                </div>
-                <div class="mb-3 animated wow fadeIn">
-                    <textarea class="form-control" rows="5" placeholder="Your Message" required></textarea>
-                </div>
-                <div class="text-center animated wow fadeInUp">
-                    <button type="submit" class="btn btn-primary">Send Message</button>
-                </div>
-            </form>
-        </div>
-    </section>
+<section id="about">
+  <div class="wrap bento">
+    <div class="card c-photo"><img src="img/profile.png" alt="Portrait of Nolaraj Poudel"></div>
+    <div class="card c-about">
+      <h2>About me</h2>
+      <p>I'm a structural engineer, programmer and researcher. I like solving engineering problems and building software that makes them faster and more reliable to solve.</p>
+      <p>My work sits where civil engineering meets code: checking bridge piers, automating calculations and extracting data. I work best with people who value careful thinking and open collaboration.</p>
+    </div>
+    <div class="card c-skill">
+      <h3>Skills</h3>
+      <ul>
+        <li><i class="fas fa-bridge"></i><div><b>Structural analysis</b>Capacity checks for bridge piers</div></li>
+        <li><i class="fas fa-code"></i><div><b>Programming</b>Tools that automate calculations</div></li>
+        <li><i class="fas fa-table"></i><div><b>Excel and VBA</b>Estimation workbooks and macros</div></li>
+        <li><i class="fas fa-chart-line"></i><div><b>Data visualization</b>Plots that read at a glance</div></li>
+      </ul>
+    </div>
+  </div>
+</section>
 
-    <!-- Footer -->
-    <footer class="bg-dark text-white text-center py-3">
-        <p>&copy; 2025 Nolaraj Poudel. All rights reserved.</p>
-        <p>Follow me: 
-            <a href="#" class="text-white mx-2"><i class="fab fa-facebook"></i></a>
-            <a href="#" class="text-white mx-2"><i class="fab fa-twitter"></i></a>
-            <a href="#" class="text-white mx-2"><i class="fab fa-instagram"></i></a>
-        </p>
-    </footer>
+<section id="projects" style="padding-top:0">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <div class="projects">
+      <article class="proj">
+        <div class="shot"><i class="fas fa-database"></i><img src="img/project_google_data.jpg" alt="Google data extraction" onerror="this.remove()"></div>
+        <div class="body"><h3>Google Data Extraction</h3><p>Pulls data from Google APIs into clean, analysis-ready tables.</p><div class="tags"><span>Google APIs</span><span>Analysis</span></div></div>
+      </article>
+      <article class="proj">
+        <div class="shot"><i class="fas fa-chart-area"></i><img src="img/project_pmm.jpg" alt="PMM curve plots" onerror="this.remove()"></div>
+        <div class="body"><h3>PMM Curve Plots</h3><p>Interaction curves for hollow bridge piers, so a design can be checked against its demand.</p><div class="tags"><span>Bridge piers</span><span>Visualization</span></div></div>
+      </article>
+      <article class="proj">
+        <div class="shot"><i class="fas fa-microscope"></i><img src="img/project_other.jpg" alt="Research work" onerror="this.remove()"></div>
+        <div class="body"><h3>Other research</h3><p>Studies into practical engineering solutions, from method comparisons to calculation tools.</p><div class="tags"><span>Research</span><span>Civil</span></div></div>
+      </article>
+    </div>
+  </div>
+</section>
 
-    <!-- Initialize WOW.js -->
-    <script>
-        new WOW().init();
-    </script>
+<section class="gal" id="gallery">
+  <div class="wrap">
+    <h2>Gallery</h2>
+    <div class="grid">
+      <figure><img src="img/gallery1.jpg" alt="Gallery image 1" loading="lazy"></figure>
+      <figure><img src="img/gallery2.jpg" alt="Gallery image 2" loading="lazy"></figure>
+      <figure><img src="img/gallery3.jpg" alt="Gallery image 3" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Let's talk</h2>
+      <p>Got a structure to check, a workflow to automate or a research idea? Send a message.</p>
+      <ul>
+        <li><i class="fas fa-envelope"></i><a href="mailto:you@example.com" id="mailLink">you@example.com</a></li>
+        <li><i class="fas fa-location-dot"></i>Nepal</li>
+      </ul>
+    </div>
+    <form id="cf">
+      <input id="n" placeholder="Your name" aria-label="Your name" required>
+      <input id="e" type="email" placeholder="Your email" aria-label="Your email" required>
+      <textarea id="m" rows="4" placeholder="Your message" aria-label="Your message" class="full" required></textarea>
+      <button class="btn o full" type="submit">Send message</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; <span id="yr">2026</span> Nolaraj Poudel</span>
+    <span>
+      <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+      <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+      <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+    </span>
+  </div>
+</footer>
+
+<script>
+  // Change this to your real email address
+  var EMAIL = "you@example.com";
+  var ml = document.getElementById("mailLink");
+  ml.href = "mailto:" + EMAIL; ml.textContent = EMAIL;
+  document.getElementById("yr").textContent = new Date().getFullYear();
+  document.getElementById("cf").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var n = document.getElementById("n").value, e = document.getElementById("e").value, m = document.getElementById("m").value;
+    location.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Portfolio message from " + n) +
+      "&body=" + encodeURIComponent(m + "\n\n" + n + " (" + e + ")");
+  });
+
+  // Draggable load point on the PMM diagram
+  var ld = document.getElementById("ld"), fp = document.getElementById("fp"),
+      dp = document.getElementById("dp"), dl = document.getElementById("dl"), st = document.getElementById("st");
+  function upd() {
+    var t = ld.value / 100, x = 60 + 155 * t, y = 250 - 105 * t;
+    dp.setAttribute("cx", x); dp.setAttribute("cy", y);
+    dl.setAttribute("x2", x); dl.setAttribute("y2", y);
+    var ok = true;
+    try { ok = fp.isPointInFill(new DOMPoint(x, y)); } catch (e) { ok = t < 1.55; }
+    st.textContent = ok ? "Within capacity" : "Over capacity";
+    st.className = ok ? "" : "bad";
+  }
+  ld.addEventListener("input", upd); upd();
+</script>
 </body>
 </html>
